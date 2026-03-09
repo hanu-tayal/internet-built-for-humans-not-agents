@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Internet Was Built for Humans, Not Agents</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+        }
+        .author {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .highlight {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>The Internet Was Built for Humans, Not Agents</h1>
+    
+    <p>The internet as we know it - websites, chat tools, dev tools like git, IDEs, and APIs - was designed for human use. None of it was optimized for agents.</p>
+    
+    <p>We are starting to patch around this. Browser-use tools help agents navigate websites made for humans. The Model Context Protocol (MCP) helps agents call APIs they were never meant to use directly. But these are workarounds, not solutions. The fundamental building blocks of the internet and all the tooling used to build on it are still human-first.</p>
+    
+    <p>That is why agents struggle. We keep forcing them into frameworks built for us, then wonder why they break, hallucinate, or need constant hand-holding.</p>
+    
+    <p>Something deeper needs to change. Here is what I think that shift looks like.</p>
+    
+    <div class="highlight">
+        <h2>1. Agent-Native Protocols, Not Human-Readable Wrappers</h2>
+        
+        <p>MCP is a great start. It gives agents a structured way to interact with tools and data sources without pretending to be a human clicking through a UI.</p>
+        
+        <p>But we need to go further. Every SaaS product, every internal tool, every data source should expose an agent-friendly interface as a first-class citizen, not as an afterthought bolted onto a REST API. Today, most integrations are built with the assumption that a human will read the docs, understand the schema, and handle edge cases. Agents need interfaces that are self-describing, predictable, and forgiving of ambiguity.</p>
+        
+        <p>Think of it this way: REST APIs were designed for developers to read documentation and write integration code. Agent-native protocols should let an agent discover capabilities, understand constraints, and act, all without a human in the loop.</p>
+    </div>
+    
+    <div class="highlight">
+        <h2>2. Identity and Auth Designed for Agents</h2>
+        
+        <p>Today, agents impersonate humans to get things done. They use your session cookies, your API keys, your OAuth tokens. There is no distinction between "Himanshu did this" and "Himanshu's agent did this."</p>
+        
+        <p>That is a problem for security, auditability, and trust.</p>
+        
+        <p>We need:</p>
+        <ul>
+            <li><strong>Agent-specific identity:</strong> An agent acting on my behalf should have its own scoped credentials, not mine.</li>
+            <li><strong>Granular permissions:</strong> I should be able to say "this agent can read my calendar and draft emails, but cannot send them or access my files."</li>
+            <li><strong>Audit trails:</strong> Every action an agent takes should be traceable back to the agent, the user who authorized it, and the scope it was operating under.</li>
+        </ul>
+        
+        <p>This is not a nice-to-have. As agents take on more consequential actions - booking meetings, merging code, making purchases - the lack of agent-native identity becomes a real liability.</p>
+    </div>
+    
+    <div class="highlight">
+        <h2>3. Dual-Mode Interfaces: Human and Agent</h2>
+        
+        <p>The next generation of interfaces should serve both humans and agents natively.</p>
+        
+        <p>For humans: rich, visual, interactive.<br>
+        For agents: structured, semantic, machine-readable.</p>
+        
+        <p>Think of it as accessibility for AI. We already build for screen readers, keyboard navigation, and assistive technologies. Building for agent consumers is the same idea applied to a new audience.</p>
+        
+        <p>This does not mean every product needs two separate UIs. It means the underlying data and actions should be exposed in a way that agents can consume without having to parse HTML, interpret screenshots, or simulate mouse clicks.</p>
+        
+        <p>Some practical examples:</p>
+        <ul>
+            <li>A project management tool that exposes tasks, dependencies, and status changes as structured events, not just a Kanban board.</li>
+            <li>A document editor that lets agents read and modify content through a semantic API, not by driving a browser.</li>
+            <li>A communication tool that surfaces threads, decisions, and action items as structured data, not just a chat stream.</li>
+        </ul>
+    </div>
+    
+    <div class="highlight">
+        <h2>4. Dev Tooling That Treats Agents as First-Class Developers</h2>
+        
+        <p>Git, CI/CD, code review, deployment pipelines - these workflows assume a human is driving. As agents write more code, merge more PRs, and ship more features, the toolchain needs to evolve.</p>
+        
+        <p>What this could look like:</p>
+        <ul>
+            <li><strong>Agent-readable commit standards:</strong> Structured metadata that helps agents understand intent, scope, and risk of changes, not just diff output.</li>
+            <li><strong>Machine-verifiable review checklists:</strong> Automated checks that go beyond linting to verify correctness, security, and style in ways agents can act on.</li>
+            <li><strong>Autonomous deployment pipelines:</strong> Agents that can ship changes, monitor rollouts, and roll back if something goes wrong, without waiting for a human to click "approve."</li>
+        </ul>
+        
+        <p>Today, the best agent-driven coding tools (Cursor, Windsurf, Copilot) are impressive, but they still operate within a human-centric toolchain. The ceiling for agent productivity is set by the tools they have to work with.</p>
+    </div>
+    
+    <div class="highlight">
+        <h2>5. Rethinking Search and Discovery for Agents</h2>
+        
+        <p>Humans use search engines by typing queries, scanning results, clicking links, and reading pages. Agents cannot do this efficiently.</p>
+        
+        <p>Agent-native discovery would look different:</p>
+        <ul>
+            <li>Structured knowledge graphs instead of ranked link lists.</li>
+            <li>APIs that return answers, not pages to scrape.</li>
+            <li>Federated search across tools and data sources, scoped by the agent's permissions and context.</li>
+        </ul>
+        
+        <p>The current pattern of "agent opens a browser, searches Google, clicks a link, parses HTML" is a dead end. It works in demos. It does not work at scale.</p>
+    </div>
+    
+    <h2>The Bottom Line</h2>
+    
+    <p>We are in an awkward transition period. Agents are powerful enough to be useful, but forced to operate in a world that was not built for them.</p>
+    
+    <p>The companies and builders who redesign their stack to be <strong>agent-native</strong> - not just agent-compatible - will have a massive advantage. Not because their models are smarter, but because their infrastructure removes the friction that holds every agent back today.</p>
+    
+    <p>The internet's next chapter is not just about smarter agents. It is about rebuilding the infrastructure so they can actually thrive.</p>
+    
+    <div class="author">
+        <p>Written by <a href="https://www.linkedin.com/in/himanshutayal/">Himanshu Tayal</a> - Product leader focused on AI infrastructure, developer tools, and agentic systems.</p>
+    </div>
+</body>
+</html>
